@@ -6,7 +6,7 @@ const nextConfig = {
       { source: "/series/:slug", destination: "/#works", permanent: true },
     ];
   },
-  // Static imports from pictures/ preserve dimensions and generate blur previews.
+  // Legacy photo pages use static imports; carousels read public/photos/ via JSON.
   // Serve responsive image variants through the Next.js optimizer.
   images: {
     deviceSizes: [640, 828, 1080, 1280, 1920],

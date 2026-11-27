@@ -1,0 +1,381 @@
+.photo-only-site {
+  --gutter: clamp(16px, 4vw, 80px);
+  min-height: 100svh;
+  padding: clamp(24px, 5svh, 64px) 0 clamp(40px, 7svh, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 7vw, 112px);
+  color: #333831;
+}
+.photo-carousel {
+  --photo-height: clamp(280px, 67svh, 740px);
+  --photo-max-width: 86vw;
+  --photo-gap: clamp(12px, 2vw, 32px);
+  --edge-fade: clamp(20px, 5vw, 96px);
+  position: relative;
+  min-width: 0;
+}
+.carousel-filmstrip {
+  --photo-height: clamp(200px, 32vw, 380px);
+  --photo-max-width: 74vw;
+  --photo-gap: clamp(12px, 1.5vw, 24px);
+}
+.carousel-focus {
+  --photo-height: clamp(300px, 53svh, 590px);
+  --photo-max-width: 60vw;
+  --photo-gap: clamp(20px, 4vw, 64px);
+}
+.carousel-viewport {
+  height: calc(
+    min(var(--photo-height) * var(--active-ratio), var(--photo-max-width)) /
+      var(--active-ratio) + 12px
+  );
+  display: flex;
+  align-items: center;
+  gap: var(--photo-gap);
+  padding: 6px var(--gutter);
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+  padding-left: max(
+    var(--gutter),
+    calc(
+      (
+          100% -
+            min(
+              var(--photo-height) * var(--first-ratio),
+              var(--photo-max-width)
+            )
+        ) /
+        2
+    )
+  );
+  padding-right: max(
+    var(--gutter),
+    calc(
+      (
+          100% -
+            min(var(--photo-height) * var(--last-ratio), var(--photo-max-width))
+        ) /
+        2
+    )
+  );
+}
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+.carousel-viewport[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.photo-slide {
+  flex: 0 0 auto;
+  width: min(calc(var(--photo-height) * var(--ratio)), var(--photo-max-width));
+  aspect-ratio: var(--ratio);
+  scroll-snap-align: center;
+}
+.carousel-focus .photo-slide {
+  transform: scale(0.94);
+  opacity: 0.52;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.55s ease;
+}
+.carousel-focus .photo-slide.is-active {
+  transform: scale(1);
+  opacity: 1;
+}
+.photo-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e8e8e2;
+  cursor: zoom-in;
+}
+.photo-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition:
+    filter 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.photo-open:active img {
+  transform: scale(0.985);
+  filter: brightness(0.96);
+}
+.carousel-viewport[data-dragging="true"] .photo-open {
+  cursor: grabbing;
+}
+.carousel-arrow,
+.lightbox-close,
+.lightbox-previous,
+.lightbox-next {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  background: rgb(250 250 248 / 86%);
+  color: #333831;
+  box-shadow: 0 1px 12px #0000000a;
+  backdrop-filter: blur(12px);
+  transition:
+    opacity 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+.carousel-arrow {
+  top: calc(50% - 34px);
+}
+.carousel-arrow-left {
+  left: calc(var(--gutter) + 12px);
+}
+.carousel-arrow-right {
+  right: calc(var(--gutter) + 12px);
+}
+.carousel-arrow:hover,
+.lightbox-close:hover,
+.lightbox-previous:hover,
+.lightbox-next:hover {
+  background: #fff;
+}
+.carousel-arrow:active,
+.lightbox-close:active,
+.lightbox-previous:active,
+.lightbox-next:active {
+  transform: scale(0.9);
+}
+.carousel-arrow:disabled,
+.lightbox-previous:disabled,
+.lightbox-next:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.carousel-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: 9px auto 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.carousel-pagination::-webkit-scrollbar {
+  display: none;
+}
+.carousel-dot {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+.carousel-dot span {
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: #bebfb8;
+  transition:
+    width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.2s,
+    transform 0.2s;
+}
+.carousel-dot[aria-current="true"] span {
+  width: 18px;
+  background: #555e50;
+}
+.carousel-dot:hover span {
+  background: #70786a;
+}
+.carousel-dot:active span {
+  transform: scale(0.8);
+}
+.photo-only-site :focus-visible {
+  outline: 2px solid #626b5a;
+  outline-offset: 3px;
+}
+.photo-open:focus-visible {
+  outline-offset: -5px;
+}
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #333831;
+  background: transparent;
+}
+.photo-lightbox::backdrop {
+  background: transparent;
+}
+.photo-lightbox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lightbox-background, #f7f7f5);
+}
+.photo-lightbox[open]::before {
+  animation: lightbox-background-in 420ms ease both;
+}
+.photo-lightbox[open]
+  :is(.lightbox-close, .lightbox-previous, .lightbox-next):not(:disabled) {
+  animation: lightbox-controls-in 240ms ease 100ms both;
+}
+.lightbox-image {
+  position: absolute;
+  inset: max(28px, env(safe-area-inset-top))
+    max(56px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom))
+    max(56px, env(safe-area-inset-left));
+  touch-action: pan-y pinch-zoom;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform-origin: center;
+}
+.lightbox-image img {
+  object-fit: contain;
+  animation: photo-appear 0.2s ease-out;
+}
+.lightbox-close {
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+}
+.lightbox-previous {
+  left: max(10px, env(safe-area-inset-left));
+  top: calc(50% - 22px);
+}
+.lightbox-next {
+  right: max(10px, env(safe-area-inset-right));
+  top: calc(50% - 22px);
+}
+@keyframes photo-appear {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lightbox-background-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lightbox-controls-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .carousel-arrow {
+    opacity: 0;
+  }
+  .photo-carousel:hover .carousel-arrow:not(:disabled),
+  .photo-carousel:focus-within .carousel-arrow:not(:disabled) {
+    opacity: 1;
+  }
+  .photo-open:hover img {
+    filter: brightness(0.98);
+  }
+}
+@media (max-width: 700px) {
+  .photo-only-site {
+    --gutter: 12px;
+    padding-top: 20px;
+    gap: 42px;
+  }
+  .photo-carousel {
+    --photo-height: 52svh;
+    --photo-max-width: 92vw;
+    --photo-gap: 12px;
+  }
+  .carousel-filmstrip {
+    --photo-height: 230px;
+    --photo-max-width: 78vw;
+    --photo-gap: 12px;
+  }
+  .carousel-focus {
+    --photo-height: 46svh;
+    --photo-max-width: 78vw;
+    --photo-gap: 16px;
+  }
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+    top: calc(50% - 32px);
+  }
+  .carousel-arrow-left {
+    left: 20px;
+  }
+  .carousel-arrow-right {
+    right: 20px;
+  }
+  .carousel-pagination {
+    margin-top: 6px;
+  }
+  .lightbox-image {
+    inset: 64px 12px;
+  }
+  .lightbox-previous,
+  .lightbox-next {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-only-site *,
+  .photo-only-site *::before,
+  .photo-only-site *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.photo-carousel[data-overflow="false"] .carousel-viewport {
+  justify-content: center;
+}
+.photo-carousel[data-overflow="false"] .carousel-arrow,
+.photo-carousel[data-overflow="false"] .carousel-pagination {
+  visibility: hidden;
+}

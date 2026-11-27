@@ -4,10 +4,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.photographer} — Selected photographs`,
+    default: `${site.photographer} — Photographs`,
     template: `%s — ${site.brand}`,
   },
-  description: `Ordinary places. Fleeting moments. Photographic works by ${site.photographer}: a collection of things worth noticing.`,
+  description: `Landscapes, life on the street, and the natural world. Photographs by ${site.photographer}.`,
   authors: [{ name: site.photographer }],
   keywords: [
     "photography",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     site.photographer,
   ],
   openGraph: {
-    title: `${site.photographer} — A little closer.`,
+    title: `${site.photographer} — Photographs`,
     description:
-      "Ordinary places. Fleeting moments. A collection of things worth noticing.",
+      "Landscapes, life on the street, and the natural world. A collection of photographs.",
     type: "website",
   },
 };
-export const viewport: Viewport = { themeColor: "#f5f3ed" };
+export const viewport: Viewport = { themeColor: "#f7f7f5" };
 export default function RootLayout({
   children,
 }: {

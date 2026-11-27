@@ -1,0 +1,30 @@
+{
+  "$schema": "./carousels.schema.json",
+  "background": "#f7f7f5",
+  "haptics": true,
+  "carousels": [
+    {
+      "id": "landscapes",
+      "style": "wide",
+      "photos": [
+        "farm.jpg",
+        "dystopia.jpg",
+        "paddy.jpg",
+        "nosmile.jpg",
+        "sun-happy.jpg",
+        "curvy.jpg"
+      ]
+    },
+    {
+      "id": "street",
+      "style": "filmstrip",
+      "photos": ["house.jpg", "motorbike.jpg", "indomaret.jpg"]
+    },
+    {
+      "id": "nature",
+      "style": "focus",
+      "startAt": 1,
+      "photos": ["flower.jpg", "cow.jpg", "frog.jpg", "tiger.jpg"]
+    }
+  ]
+}

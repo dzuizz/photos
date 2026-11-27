@@ -1,16 +1,16 @@
-import house from "@/pictures/house.jpg";
-import flower from "@/pictures/flower.jpg";
-import motorbike from "@/pictures/motorbike.jpg";
-import curvy from "@/pictures/curvy.jpg";
-import farm from "@/pictures/farm.jpg";
-import cow from "@/pictures/cow.jpg";
-import dystopia from "@/pictures/dystopia.jpg";
-import frog from "@/pictures/frog.jpg";
-import paddy from "@/pictures/paddy.jpg";
-import tiger from "@/pictures/tiger.jpg";
-import indomaret from "@/pictures/indomaret.jpg";
-import nosmile from "@/pictures/nosmile.jpg";
-import sunHappy from "@/pictures/sun-happy.jpg";
+import house from "@/public/photos/house.jpg";
+import flower from "@/public/photos/flower.jpg";
+import motorbike from "@/public/photos/motorbike.jpg";
+import curvy from "@/public/photos/curvy.jpg";
+import farm from "@/public/photos/farm.jpg";
+import cow from "@/public/photos/cow.jpg";
+import dystopia from "@/public/photos/dystopia.jpg";
+import frog from "@/public/photos/frog.jpg";
+import paddy from "@/public/photos/paddy.jpg";
+import tiger from "@/public/photos/tiger.jpg";
+import indomaret from "@/public/photos/indomaret.jpg";
+import nosmile from "@/public/photos/nosmile.jpg";
+import sunHappy from "@/public/photos/sun-happy.jpg";
 
 export const categories = [
   "All works",

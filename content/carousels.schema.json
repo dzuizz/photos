@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Photo carousels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["carousels"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "background": {
+      "type": "string",
+      "description": "Page background color, such as #f7f7f5.",
+      "default": "#f7f7f5"
+    },
+    "haptics": {
+      "type": "boolean",
+      "description": "Gentle vibration on supported devices. Reduced-motion preferences disable it.",
+      "default": true
+    },
+    "carousels": {
+      "type": "array",
+      "description": "Rows appear in this order. Empty photo arrays hide a row.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "photos"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique internal name; never displayed on the page."
+          },
+          "style": {
+            "type": "string",
+            "enum": ["wide", "filmstrip", "focus"],
+            "default": "wide"
+          },
+          "startAt": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "First selected photograph: 0 is the first, 1 is the second."
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "An image filename in public/photos/, e.g. farm.jpg."
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["file"],
+                  "properties": {
+                    "file": { "type": "string" },
+                    "alt": {
+                      "type": "string",
+                      "description": "Screen-reader description. Not displayed on the page."
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
